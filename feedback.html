@@ -58,23 +58,33 @@
   .mood-btn .emoji{font-size:28px; line-height:1;}
   .mood-btn .lbl{font-size:10.5px; color:var(--text-dim); text-align:center; line-height:1.2;}
   .mood-btn.selected{background:var(--pink); border-color:var(--pink);}
-  .mood-btn.selected .lbl{color:#11141a; font-weight:600;}
+  .mood-btn.selected .lbl{color:var(--sobre-pink, #11141a); font-weight:600;}
 
   .btn{
     width:100%; padding:15px; border:none; border-radius:12px;
     font-family:'Oswald',sans-serif; font-weight:600; font-size:14px;
     letter-spacing:.06em; text-transform:uppercase; cursor:pointer; margin-top:26px;
   }
-  .btn-primary{background:var(--pink); color:#11141a;}
+  .btn-primary{background:var(--pink); color:var(--sobre-pink, #11141a);}
   .btn-primary:disabled{background:var(--bg-raised-2); color:var(--text-dim);}
 
   .toast{
     position:fixed; left:20px; right:20px; bottom:28px; max-width:420px; margin:0 auto;
-    background:var(--pink); color:#11141a; font-weight:600;
+    background:var(--pink); color:var(--sobre-pink, #11141a); font-weight:600;
     font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:.04em;
     text-align:center; padding:14px; border-radius:12px; display:none; text-transform:uppercase;
   }
 </style>
+<link rel="stylesheet" href="tema.css">
+<script>
+  /* Abans de pintar res: si algú ha triat el fons clar, s'ha d'aplicar ARA.
+     Si s'espera al tema.js, la pàgina surt un instant fosca i després canvia. */
+  try {
+    if (localStorage.getItem('mcbf-tema') === 'clar')
+      document.documentElement.setAttribute('data-tema', 'clar');
+  } catch (e) { /* mode privat: es queda amb el fosc */ }
+</script>
+<script src="tema.js" defer></script>
 </head>
 <body>
 <div class="wrap">
